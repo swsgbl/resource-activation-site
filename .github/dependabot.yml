@@ -1,21 +1,6 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /resources
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    ignore:
-      # ts-jest 29 does not support the Babel 8 peer dependency chain yet.
-      - dependency-name: "@babel/preset-env"
-        update-types:
-          - "version-update:semver-major"
-    groups:
-      development-dependencies:
-        dependency-type: development
-      production-dependencies:
-        dependency-type: production
-
+  # 本站没有任何 npm 依赖，因此不需要 npm 生态的更新检查，也不会再产生 npm 依赖漏洞告警。
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -1,6 +1,21 @@
-deploy_package.zip
-trae-deploy.tar.gz
-*.log
+# 依赖（本项目为零依赖，正常情况下不会出现此目录）
+node_modules/
+
+# 系统与编辑器
 .DS_Store
+Thumbs.db
+desktop.ini
 .vscode/
 .idea/
+*.swp
+
+# 日志与打包产物
+*.log
+npm-debug.log*
+deploy_package.zip
+*.tar.gz
+
+# 密钥永远不入库：本地配置请放在 .env.local
+.env
+.env.*
+!.env.example
