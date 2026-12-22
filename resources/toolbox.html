@@ -1,181 +1,229 @@
 <!DOCTYPE html>
-<html data-i18n-loading="true" lang="zh">
-
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title data-i18n="toolbox.pageTitle" data-i18n-default="工具箱 - 资源激活工具站">工具箱 - 资源激活工具站</title>
-    <link rel="stylesheet" href="./css/mixin-style.css">
-    <link rel="stylesheet" href="./css/styles.css">
-    <link rel="stylesheet" href="./css/components.css">
-    <link rel="stylesheet" href="./css/toolbox.css">
-    <link rel="stylesheet" href="./css/i18n.css">
-    <link rel="stylesheet" href="./css/deepseek-chat.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468142418161903"
-        crossorigin="anonymous"></script>
-    <!-- 核心脚本 -->
-    <script type="module" src="./src/js/deepseek-chat-init.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="page.tools.title">工具箱 - ndtool 资源站</title>
+  <meta name="description" content="有官方出处的免费 Windows 工具：系统优化、卸载清理、磁盘文件、安装启动、硬件检测。" data-i18n-content="page.tools.desc">
+  <meta name="author" content="ndtool">
+  <link rel="canonical" href="https://ndtool.cn/resources/toolbox.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ndtool">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://ndtool.cn/resources/toolbox.html">
+  <meta property="og:title" content="工具箱 - ndtool 资源站" data-i18n-content="page.tools.title">
+  <meta property="og:description" content="有官方出处的免费 Windows 工具：系统优化、卸载清理、磁盘文件、安装启动、硬件检测。" data-i18n-content="page.tools.desc">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f8fbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1814" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/css/tokens.css">
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+    <link rel="stylesheet" href="./assets/css/pages.css">
+  <link rel="modulepreload" href="./assets/js/main.js">
+
+  <script>
+    // 应用已保存的主题，避免首屏闪烁
+    try {
+      var savedTheme = localStorage.getItem('ndtool.theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+  </script>
+  <script>
+    // 英语用户首屏防闪：翻译应用前暂时隐藏可翻译文本。有超时保护；JS 被禁用时 CSS 不会隐藏任何内容。
+    (function () {
+      var langs, saved, hit = null, lang, i;
+      try {
+        saved = localStorage.getItem('ndtool.lang');
+        langs = (navigator.languages || (navigator.language ? [navigator.language] : []))
+          .map(function (l) { return String(l).toLowerCase().split('-')[0]; });
+        for (i = 0; i < langs.length && !hit; i++) if (langs[i] === 'zh' || langs[i] === 'en') hit = langs[i];
+        lang = (saved === 'zh' || saved === 'en') ? saved : (langs.length ? (hit || 'en') : 'zh');
+      } catch (e) { lang = 'zh'; }
+      if (lang !== 'en') return;
+      var root = document.documentElement;
+      root.dataset.i18nPending = '';
+      setTimeout(function () { delete root.dataset.i18nPending; }, 1500);
+    })();
+  </script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468142418161903" crossorigin="anonymous"></script>
 </head>
-
-<body>
-    <header class="navbar">
-        <div class="container">
-            <a href="index.html" class="logo" data-i18n="nav.home" data-i18n-default="资源激活">资源激活</a>
-            <nav>
-                <a href="../index.html" class="nav-link" style="font-weight: 800; color: var(--primary-color);">← 返回
-                    Trae 主页</a>
-                <a href="toolbox.html" class="active" data-i18n="nav.tools" data-i18n-default="工具">工具</a>
-                <a href="resources.html" data-i18n="nav.resources" data-i18n-default="资源">资源</a>
-                <a href="security.html" data-i18n="nav.security" data-i18n-default="安全">安全</a>
-                <a href="status.html" data-i18n="nav.status" data-i18n-default="状态">状态</a>
-                <div class="language-switcher" role="navigation" aria-label="语言选择">
-                    <button data-lang="zh" aria-label="切换到中文" data-i18n="languages.zh"
-                        data-i18n-default="中文">中文</button>
-                    <button data-lang="en" aria-label="Switch to English" data-i18n="languages.en"
-                        data-i18n-default="English">English</button>
-                </div>
-            </nav>
+<body data-page="catalog">
+  <a class="skip-link" href="#content" data-i18n="a11y.skip">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 17.5l5 5L23.5 12" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>ndtool</span><span class="brand__sub" data-i18n="brand.sub">资源站</span>
+      </a>
+      <nav class="site-nav" aria-label="站点导航" data-i18n-aria-label="nav.label">
+        <ul>
+          <li><a href="./index.html" data-i18n="nav.home">首页</a></li>
+          <li><a href="./toolbox.html" aria-current="page" data-i18n="nav.tools">工具箱</a></li>
+          <li><a href="./resources.html" data-i18n="nav.resources">资源</a></li>
+          <li><a href="./security.html" data-i18n="nav.security">安全</a></li>
+          <li><a href="./status.html" data-i18n="nav.status">状态</a></li>
+          <li><a href="./feedback.html" data-i18n="nav.feedback">反馈</a></li>
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <div class="lang-switch" role="group" aria-label="语言" data-i18n-aria-label="lang.label">
+          <button type="button" data-lang="zh" aria-pressed="true" lang="zh-CN">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
         </div>
+        <button type="button" class="theme-btn" aria-label="主题：跟随系统"></button>
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <div class="container">
+    <header class="page-head">
+      <h1 data-i18n="tools.heading">工具箱</h1>
+      <p class="lede" data-i18n="tools.lede">只收录有官方出处、可免费使用的工具。每条链接都指向开发者官网或官方仓库，不转载第三方修改版。</p>
     </header>
-
-    <main class="container">
-        <section class="search-section">
-            <div class="search-box">
-                <input type="text" data-i18n-placeholder="toolbox.search.placeholder"
-                    data-i18n-default-placeholder="搜索工具..." placeholder="搜索工具...">
-                <button data-i18n="toolbox.search.button" data-i18n-default="搜索">搜索</button>
-            </div>
-        </section>
-
-        <section class="toolbox-content">
-            <h1 data-i18n="toolbox.title" data-i18n-default="工具箱">工具箱</h1>
-
-            <div class="category-grid">
-                <div class="category-card">
-                    <h2 data-i18n="toolbox.system.title" data-i18n-default="系统工具">系统工具</h2>
-                    <div class="tool-list">
-                        <div class="tool-item">
-                            <h3 data-i18n="toolbox.system.sysinfo.title" data-i18n-default="系统信息">系统信息</h3>
-                            <p data-i18n="toolbox.system.sysinfo.description" data-i18n-default="查看系统硬件和软件信息">
-                                查看系统硬件和软件信息</p>
-                            <a href="#" class="btn" data-i18n="common.use" data-i18n-default="使用">使用</a>
-                        </div>
-                        <div class="tool-item">
-                            <h3 data-i18n="toolbox.system.performance.title" data-i18n-default="性能监控">性能监控</h3>
-                            <p data-i18n="toolbox.system.performance.description" data-i18n-default="实时监控系统性能指标">
-                                实时监控系统性能指标</p>
-                            <a href="#" class="btn" data-i18n="common.use" data-i18n-default="使用">使用</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="category-card">
-                    <h2 data-i18n="toolbox.network.title" data-i18n-default="网络工具">网络工具</h2>
-                    <div class="tool-list">
-                        <div class="tool-item">
-                            <h3 data-i18n="toolbox.network.diagnostic.title" data-i18n-default="网络诊断">网络诊断</h3>
-                            <p data-i18n="toolbox.network.diagnostic.description" data-i18n-default="网络连接测试和诊断">
-                                网络连接测试和诊断</p>
-                            <a href="#" class="btn" data-i18n="common.use" data-i18n-default="使用">使用</a>
-                        </div>
-                        <div class="tool-item">
-                            <h3 data-i18n="toolbox.network.portscan.title" data-i18n-default="端口扫描">端口扫描</h3>
-                            <p data-i18n="toolbox.network.portscan.description" data-i18n-default="扫描开放端口和服务">扫描开放端口和服务
-                            </p>
-                            <a href="#" class="btn" data-i18n="common.use" data-i18n-default="使用">使用</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="category-card">
-                    <h2 data-i18n="toolbox.software.title" data-i18n-default="软件工具">软件工具</h2>
-                    <div class="tool-list">
-                        <div class="tool-item">
-                            <h3 data-i18n="toolbox.software.idm.title" data-i18n-default="IDM注册码">IDM注册码</h3>
-                            <p data-i18n="toolbox.software.idm.description"
-                                data-i18n-default="Internet Download Manager软件注册码">Internet Download Manager软件注册码</p>
-                            <div class="tool-actions">
-                                <a href="https://wwsa.lanzouu.com/b00y9v0dla" class="btn download-btn"
-                                    data-i18n="toolbox.software.idm.download" data-i18n-default="下载"
-                                    target="_blank">下载</a>
-                                <span class="extract-code" data-i18n="toolbox.software.idm.extractCode"
-                                    data-i18n-default="提取码：9xlu">提取码：9xlu</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 广告容器 -->
-        <div class="ad-container">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4468142418161903"
-                data-ad-format="auto" data-full-width-responsive="true"></ins>
-            <script>
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
-        </div>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p data-i18n="footer.copyright" data-i18n-default="© 2024 资源激活工具站 | Trae.ai 合作伙伴">&copy; 2024 资源激活工具站 |
-                Trae.ai 合作伙伴</p>
-            <p style="margin-top: 10px; font-size: 0.85rem; color: #999;">
-                ⚠️ 此网站用于个人学习交流使用，如有侵权请联系 <a href="mailto:641600780@qq.com" style="color: #10b981; text-decoration: none;">641600780@qq.com</a> 删除
-            </p>
-        </div>
-    </footer>
-
-    <script type="module">
-        document.addEventListener('DOMContentLoaded', () => {
-            // 添加CSS类控制初始显示
-            document.documentElement.classList.add('i18n-initializing');
-
-            if (window.i18nManager) {
-                i18nManager.addObserver(() => {
-                    // 使用延迟移除加载状态
-                    setTimeout(() => {
-                        document.documentElement.removeAttribute('data-i18n-loading');
-                        document.documentElement.classList.remove('i18n-initializing');
-                    }, 300);
-                });
-            } else {
-                // i18n管理器加载失败，移除加载状态显示默认内容
-                setTimeout(() => {
-                    document.documentElement.removeAttribute('data-i18n-loading');
-                    document.documentElement.classList.remove('i18n-initializing');
-                }, 1000);
-            }
-        });
-
-        // 添加加载超时保护
-        setTimeout(() => {
-            if (document.documentElement.hasAttribute('data-i18n-loading')) {
-                document.documentElement.removeAttribute('data-i18n-loading');
-                document.documentElement.classList.remove('i18n-initializing');
-            }
-        }, 3000);
-    </script>
-    <script type="module" src="./src/js/modules/i18n-manager.js"></script>
-    <script type="module" src="./src/js/components/language-switcher.js"></script>
-    <script type="module" src="./src/js/toolbox.js"></script>
-    <script type="module" src="./src/js/ad-manager.js"></script>
-    <script type="module" src="./src/js/brand-styling.js"></script>
-
-    <!-- 智能客服容器 -->
-    <div id="chat-container" class="deepseek-chat"></div>
-    <script type="module">
-        document.addEventListener('DOMContentLoaded', () => {
-            import('./src/js/modules/deepseek-chat.js').then(module => {
-                module.default.init({
-                    container: '#chat-container',
-                    position: 'bottom-right'
-                });
-            });
-        });
-    </script>
+    <div class="toolbar">
+      <div class="search">
+        <span data-icon="search"></span>
+        <label class="visually-hidden" for="catalog-q" data-i18n="catalog.searchLabel">搜索工具</label>
+        <input id="catalog-q" type="search" data-catalog-search placeholder="搜索工具，例如：压缩、卸载、CPU" data-i18n-placeholder="catalog.searchPlaceholder" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="分类" data-i18n-aria-label="cat.label">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="catalog.all">全部</button>
+        <button type="button" class="chip" data-filter="optimize" aria-pressed="false" data-i18n="cat.optimize">系统优化</button>
+        <button type="button" class="chip" data-filter="clean" aria-pressed="false" data-i18n="cat.clean">卸载与清理</button>
+        <button type="button" class="chip" data-filter="disk" aria-pressed="false" data-i18n="cat.disk">磁盘与文件</button>
+        <button type="button" class="chip" data-filter="install" aria-pressed="false" data-i18n="cat.install">安装与启动</button>
+        <button type="button" class="chip" data-filter="inspect" aria-pressed="false" data-i18n="cat.inspect">硬件与进程</button>
+      </div>
+      <p class="result-count" data-result-count aria-live="polite"></p>
+    </div>
+    <section class="catalog" aria-label="工具列表" data-i18n-aria-label="tools.heading">
+    <article class="card tool reveal" data-cat="optimize" data-search="Optimizer 系统优化 遥测 隐私 关关 优化 optimizer telemetry privacy">
+      <span class="icon-badge" data-icon="bolt"></span>
+      <h3 class="card__title" data-i18n="tool.optimizer.name">Optimizer</h3>
+      <p class="card__desc" data-i18n="tool.optimizer.desc">开源的系统优化工具，一键关闭不需要的 Windows 功能与遥测项。</p>
+      <p class="card__meta"><span>hellzerg</span><span>GPL-3.0</span></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://github.com/hellzerg/optimizer" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="optimize" data-search="PowerToys 微软 窗口管理 FancyZones PowerRename 系统优化 powertoys">
+      <span class="icon-badge" data-icon="bolt"></span>
+      <h3 class="card__title" data-i18n="tool.powertoys.name">Microsoft PowerToys</h3>
+      <p class="card__desc" data-i18n="tool.powertoys.desc">微软官方的高级用户工具集：窗口管理、批量重命名、取色器等。</p>
+      <p class="card__meta"><span>Microsoft</span><span>MIT</span></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://learn.microsoft.com/zh-cn/windows/powertoys/" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="optimize" data-search="电脑管家 PC Manager 微软 清理 加速 系统优化 pc manager cleanup">
+      <span class="icon-badge" data-icon="bolt"></span>
+      <h3 class="card__title" data-i18n="tool.pcmanager.name">Microsoft PC Manager</h3>
+      <p class="card__desc" data-i18n="tool.pcmanager.desc">微软官方的电脑管家：清理垃圾、管理进程与开机启动项。</p>
+      <p class="card__meta"><span>Microsoft</span></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://pcmanager.microsoft.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="clean" data-search="Geek Uninstaller 极客卸载 卸载 清理 残留 注册表 uninstall cleaner">
+      <span class="icon-badge" data-icon="brush"></span>
+      <h3 class="card__title" data-i18n="tool.geek.name">Geek Uninstaller</h3>
+      <p class="card__desc" data-i18n="tool.geek.desc">轻量级卸载工具，能清理残留文件与注册表项。</p>
+      <p class="card__meta"></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://geekuninstaller.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="disk" data-search="7-Zip 7zip 压缩 解压 zip rar 7z archive extract">
+      <span class="icon-badge" data-icon="archive"></span>
+      <h3 class="card__title" data-i18n="tool.7zip.name">7-Zip</h3>
+      <p class="card__desc" data-i18n="tool.7zip.desc">开源压缩软件，支持 ZIP、7z、RAR 等格式，资源管理器右键集成。</p>
+      <p class="card__meta"><span>Igor Pavlov</span><span>LGPL</span></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://www.7-zip.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="disk" data-search="傲梅分区助手 AOMEI Partition Assistant 分区 磁盘 克联 partition disk">
+      <span class="icon-badge" data-icon="archive"></span>
+      <h3 class="card__title" data-i18n="tool.aomei.name">AOMEI Partition Assistant</h3>
+      <p class="card__desc" data-i18n="tool.aomei.desc">无损调整、合并、克隆分区，提供免费版。</p>
+      <p class="card__meta"><span>AOMEI 傲梅</span></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://www.disktool.cn/" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="disk" data-search="WizTree 磁盘空间 分析 大文件 占用 disk space analyzer">
+      <span class="icon-badge" data-icon="archive"></span>
+      <h3 class="card__title" data-i18n="tool.wiztree.name">WizTree</h3>
+      <p class="card__desc" data-i18n="tool.wiztree.desc">读取 MFT 快速找出占用磁盘的大文件。</p>
+      <p class="card__meta"></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://www.diskanalyzer.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="disk" data-search="Everything 文件搜索 秒搜 查找文件 file search">
+      <span class="icon-badge" data-icon="archive"></span>
+      <h3 class="card__title" data-i18n="tool.everything.name">Everything</h3>
+      <p class="card__desc" data-i18n="tool.everything.desc">按文件名秒搜全盘文件。</p>
+      <p class="card__meta"><span>voidtools</span></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://www.voidtools.com/downloads/" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="install" data-search="Ventoy 启动盘 U盘 多系统 ISO bootable usb">
+      <span class="icon-badge" data-icon="rocket"></span>
+      <h3 class="card__title" data-i18n="tool.ventoy.name">Ventoy</h3>
+      <p class="card__desc" data-i18n="tool.ventoy.desc">制作多系统启动盘，把 ISO 复制进去即可引导。</p>
+      <p class="card__meta"><span>GPL-3.0</span></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://www.ventoy.net/cn/" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="install" data-search="Rufus 启动盘 U盘 刻录 安装盘 bootable usb iso">
+      <span class="icon-badge" data-icon="rocket"></span>
+      <h3 class="card__title" data-i18n="tool.rufus.name">Rufus</h3>
+      <p class="card__desc" data-i18n="tool.rufus.desc">格式化 U 盘并写入 ISO，常用于制作 Windows 安装盘。</p>
+      <p class="card__meta"><span>GPL-3.0</span></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://rufus.ie/zh/" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="inspect" data-search="CPU-Z 处理器 主板 内存 硬件检测 cpu memory motherboard">
+      <span class="icon-badge" data-icon="cpu"></span>
+      <h3 class="card__title" data-i18n="tool.cpuz.name">CPU-Z</h3>
+      <p class="card__desc" data-i18n="tool.cpuz.desc">查看处理器、主板与内存的详细信息。</p>
+      <p class="card__meta"><span>CPUID</span></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://www.cpuid.com/softwares/cpu-z.html" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    <article class="card tool reveal" data-cat="inspect" data-search="Process Explorer 进程 任务管理器 Sysinternals 文件占用 process task manager">
+      <span class="icon-badge" data-icon="cpu"></span>
+      <h3 class="card__title" data-i18n="tool.procexp.name">Process Explorer</h3>
+      <p class="card__desc" data-i18n="tool.procexp.desc">Sysinternals 出品的进程管理器，可查看文件被哪个程序占用。</p>
+      <p class="card__meta"><span>Microsoft</span><span>Sysinternals</span></p>
+      <div class="card__actions"><a class="btn btn--ghost btn--sm" href="https://learn.microsoft.com/zh-cn/sysinternals/downloads/process-explorer" target="_blank" rel="noopener noreferrer"><span data-i18n="catalog.official">官网</span><span data-icon="external-link"></span></a></div>
+    </article>
+    </section>
+    <div class="empty">
+      <span data-icon="search"></span>
+      <p data-i18n="catalog.emptyTitle">没有找到匹配的工具</p>
+      <p data-i18n="catalog.emptyHint">换个关键词，或清除筛选条件。</p>
+      <button type="button" class="btn btn--ghost btn--sm" data-catalog-reset data-i18n="catalog.reset">清除筛选</button>
+    </div>
+    <div class="ad">
+      <p class="ad__label" data-i18n="ad.label">广告</p>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4468142418161903" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <h2>ndtool</h2>
+        <p data-i18n="footer.about">整理 Windows 常用工具、系统镜像与开发资源的官方下载入口，不托管任何安装包。</p>
+      </div>
+      <div>
+        <h2 data-i18n="footer.navTitle">导航</h2>
+        <ul class="footer-links">
+          <li><a href="./index.html" data-i18n="nav.home">首页</a></li>
+          <li><a href="./toolbox.html" data-i18n="nav.tools">工具箱</a></li>
+          <li><a href="./resources.html" data-i18n="nav.resources">资源</a></li>
+          <li><a href="./security.html" data-i18n="nav.security">安全</a></li>
+          <li><a href="./status.html" data-i18n="nav.status">状态</a></li>
+          <li><a href="./feedback.html" data-i18n="nav.feedback">反馈</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="footer.contactTitle">联系我们</h2>
+        <p><a href="mailto:641600780@qq.com">641600780@qq.com</a></p>
+        <p><span data-i18n="footer.legalPrefix">如有侵权，请联系</span> <a href="mailto:641600780@qq.com">641600780@qq.com</a> <span data-i18n="footer.legalSuffix">删除。</span></p>
+      </div>
+    </div>
+    <div class="container copyright">© <span data-year>2026</span> ndtool</div>
+  </footer>
+  <script type="module" src="./assets/js/main.js"></script>
 </body>
-
 </html>

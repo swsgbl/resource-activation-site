@@ -1,126 +1,73 @@
-# Trae.ai 推广网站
+# ndtool 资源站
 
-这是一个专门为推广 Trae.ai AI编程IDE 而设计的营销网站。网站突出展示了Trae.ai的核心优势，帮助用户快速了解这个革命性的AI驱动开发工具。
+[ndtool.cn/resources/](https://ndtool.cn/resources/) 的源码：整理 Windows 常用工具、系统镜像与开发资源的**官方下载入口**。
 
-## 🌟 网站特色
+零依赖、无需构建。全部是 HTML、CSS 与原生 ES 模块，没有任何 npm 包，因此也不会再有依赖漏洞告警。
 
-### 视觉设计
-- **现代化渐变设计**：采用吸引人的渐变色彩方案
-- **响应式布局**：完美适配各种设备和屏幕尺寸
-- **动态动画效果**：流畅的页面加载和交互动画
-- **大字体展示**：重要优势信息突出显示
+## 页面
 
-### 内容策略
-- **优势放大**：将Trae.ai的核心优势（10X效率、95%错误减少等）突出展示
-- **痛点解决**：直接针对开发者的效率和代码质量需求
-- **明确行动号召**：多处醒目的邀请链接和CTA按钮
-- **SEO优化**：完善的关键词和元数据设置
+| 页面 | 文件 | 说明 |
+| --- | --- | --- |
+| 首页 | `resources/index.html` | 入口、快速查找、TRAE 推荐区 |
+| 工具箱 | `resources/toolbox.html` | 12 款有官方出处的免费工具，支持即时搜索与分类筛选 |
+| 资源中心 | `resources/resources.html` | 系统镜像、驱动、开发资源、安全资源的官方入口 |
+| 安全中心 | `resources/security.html` | 收录标准与下载校验指南 |
+| 系统状态 | `resources/status.html` | `/health` 实时探测与页面加载的真实测量 |
+| 问题反馈 | `resources/feedback.html` | 通过访客自己的邮件客户端发送反馈 |
 
-## 📁 文件结构
+所有页面都支持中文 / English 切换，以及跟随系统 / 浅色 / 深色三种主题。
+
+## 目录结构
 
 ```
-├── index.html          # 主页面文件
-├── deploy.sh          # 自动部署脚本
-├── README.md          # 说明文档
-└── nginx-config.conf  # Nginx配置文件
+resources/                 站点根目录（线上即 /resources/），原样部署
+  *.html                   6 个页面，头部与底部在各页面间保持一致
+  assets/css/              tokens（设计令牌）→ base → components → pages
+  assets/js/lib/           纯逻辑模块，不依赖 DOM，有单元测试
+  assets/js/pages/         各页面的交互模块，由 main.js 按需加载
+  assets/js/widgets/       跨页面复用的界面组件
+  assets/js/i18n/          双语文案
+  favicon.svg robots.txt sitemap.xml
+scripts/serve.mjs          本地预览服务器（只用 Node 内置模块）
+test/                      单元测试与站点完整性检查
+docs/DEPLOY.md             部署说明
+ndtool-nginx.conf          服务器 nginx 配置参考
 ```
 
-## 🚀 部署指南
+## 本地开发
 
-### 方法一：腾讯云服务器自动部署
+需要 Node.js 20 或更高版本，不需要 `npm install`。
 
-1. **准备服务器**
-   - 购买腾讯云CVM实例（建议Ubuntu 20.04+）
-   - 确保服务器已配置SSH密钥访问
+```bash
+npm run serve    # http://localhost:8080/resources/
+npm test         # 单元测试 + 站点完整性检查
+```
 
-2. **修改部署配置**
-   ```bash
-   # 编辑 deploy.sh 文件，修改以下变量：
-   DOMAIN="your-domain.com"        # 您的域名
-   REMOTE_IP="YOUR_SERVER_IP"      # 服务器公网IP
-   ```
+站点位于 `/resources/` 路径下，预览服务器保持相同的路径，并在根路径提供 `/health`。
 
-3. **执行部署**
-   ```bash
-   chmod +x deploy.sh
-   ./deploy.sh
-   ```
+## 修改内容
 
-4. **域名解析**
-   - 在域名服务商处添加A记录，指向您的腾讯云服务器IP
+- **工具与资源条目**：直接编辑 `resources/toolbox.html` 与 `resources/resources.html` 里的卡片，英文文案在 `resources/assets/js/i18n/en.js` 同步修改。中文以 HTML 为唯一来源。
+- **头部 / 底部**：6 个页面各有一份，修改时需要同步。
+- **配色、字号、间距、圆角**：集中在 `resources/assets/css/tokens.css`，明暗两种模式各只定义一次。
+- **站点版本号**：`resources/assets/js/pages/status.js` 里的 `SITE_VERSION`。
+- **反馈收件邮箱**：`resources/feedback.html` 里的 `mailto:` 与 `data-email`，以及各页面底部。
 
-### 方法二：手动部署
+`npm test` 会检查页面里的每个本地引用、文案键、图标名是否有效，并确认 `resources/` 下没有死文件；改动后请运行一次。
 
-1. **上传文件**
-   ```bash
-   scp index.html root@YOUR_SERVER_IP:/var/www/html/
-   ```
+## AI 助手
 
-2. **配置Nginx**
-   ```bash
-   # 安装nginx
-   apt update && apt install -y nginx
+右下角的 AI 助手连接 DeepSeek，使用的是**访客自己的 API Key**。密钥不在代码里，默认只在当前页面有效，勾选“记住”后才保存在访客自己的浏览器中。请求由浏览器直接发送给 DeepSeek，不经过本站。
 
-   # 复制配置文件
-   cp nginx-config.conf /etc/nginx/sites-available/trae-promo
+静态站点无法安全地内置共享密钥，所以没有“所有访客免配置使用”的模式。如果需要，要另加一个带限额的后端代理。
 
-   # 启用站点
-   ln -s /etc/nginx/sites-available/trae-promo /etc/nginx/sites-enabled/
+## 技术说明
 
-   # 重启nginx
-   systemctl restart nginx
-   ```
+- 颜色用 OKLCH 定义，通过 `light-dark()` 一套令牌同时提供明暗模式；文字与背景的对比度用脚本校验过，正文达到 AAA。
+- 布局与交互使用原生 CSS：容器查询、`:has()`、级联层、滚动驱动动画、跨文档视图过渡；面板使用 Popover API。全部尊重“减少动态效果”设置，不支持的浏览器会自动回退。
+- 不加载网络字体，使用系统中文字体栈，国内访问没有额外请求。
+- 页面内容全部在静态 HTML 里，搜索引擎与禁用 JS 的访客都能看到完整内容；搜索、筛选、语言切换等是渐进增强。
 
-### 方法三：对象存储静态网站
+## 许可
 
-1. **使用腾讯云COS**
-   - 创建COS存储桶
-   - 上传index.html
-   - 开启静态网站功能
-   - 配置自定义域名
-
-## 🎯 推广策略建议
-
-### SEO优化
-- 已包含丰富的关键词：AI编程IDE、智能编程、代码补全等
-- 结构化数据标记，提升搜索排名
-- 移动端友好，适配移动搜索
-
-### 社交媒体推广
-- 可在各大开发者社区分享链接
-- 适合在技术博客、知乎、CSDN等平台推广
-- 利用邀请链接建立用户增长链条
-
-### 付费广告
-- 可用于百度推广、Google Ads等平台
-- 精准定位程序员、开发者群体
-- 强调10倍效率提升的核心卖点
-
-## 📈 性能优化
-
-- **图片优化**：使用WebP格式，减少加载时间
-- **代码压缩**：CSS/JS文件压缩，提升加载速度
-- **CDN加速**：建议配置腾讯云CDN加速
-- **缓存策略**：合理的浏览器缓存设置
-
-## 🔒 安全考虑
-
-- 已配置安全HTTP头
-- 防止XSS和点击劫持攻击
-- 建议启用HTTPS加密传输
-
-## 📞 技术支持
-
-如需技术支持或定制开发，请联系：
-- 邮箱：support@example.com
-- 微信：your-wechat-id
-
----
-
-## 🎉 开始使用
-
-1. 立即访问：[https://www.trae.ai/s/WzZjEx](https://www.trae.ai/s/WzZjEx)
-2. 体验AI编程的强大魅力
-3. 享受10倍编程效率提升！
-
-*让AI赋能每一位开发者，开启编程新纪元！*
+MIT，见 [LICENSE](LICENSE)。图标来自 [Tabler Icons](https://tabler.io/icons)（MIT）。

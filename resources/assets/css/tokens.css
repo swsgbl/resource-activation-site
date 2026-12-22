@@ -1,0 +1,97 @@
+/*
+ * 设计令牌 (Design Tokens)
+ * ---------------------------------------------------------------
+ * 颜色全部使用 OKLCH，并通过 light-dark() 一套令牌同时提供明暗两种模式。
+ * 明暗切换只改 <html> 的 color-scheme，不需要重复定义任何颜色。
+ * 所有文字/背景组合均已用脚本验证满足 WCAG 2.1：正文 AAA，次要文字与按钮 AA。
+ */
+
+@layer reset, base, components, pages;
+
+:root {
+  /* ---- 模式：auto（跟随系统）时保持 light dark；JS 会在 <html data-theme> 上锁定其一 ---- */
+  color-scheme: light dark;
+
+  /* ---- 字体：系统字体栈。中文站不加载网络字体，避免国内访问慢与布局抖动 ---- */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI Variable Text",
+    "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", "SF Mono", "JetBrains Mono",
+    Consolas, "Liberation Mono", monospace;
+
+  /* ---- 字号：clamp() 流式排版 ---- */
+  --text-xs: 0.75rem;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.375rem, 1.25rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.8vw, 2.5rem);
+  --text-3xl: clamp(2.125rem, 1.5rem + 3vw, 3.5rem);
+  --leading-tight: 1.25;
+  --leading-body: 1.7;
+
+  /* ---- 间距（4px 基准）---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --container: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  /* ---- 圆角：统一规则。控件 10 / 浮层 14 / 卡片与面板 22 ---- */
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+
+  /* ---- 动效 ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+
+  /* ---- 层级（仅用于系统性层叠：吸顶头部、悬浮按钮；AI 助手使用顶层 popover）---- */
+  --z-header: 10;
+  --z-fab: 20;
+
+  /* ---- 颜色：品牌绿（沿用 Trae 绿叶色相 164）---- */
+  --bg: light-dark(oklch(0.985 0.004 150), oklch(0.2 0.016 165));
+  --surface: light-dark(oklch(0.998 0.002 150), oklch(0.245 0.018 165));
+  --surface-2: light-dark(oklch(0.965 0.006 150), oklch(0.28 0.02 165));
+  --tint: light-dark(oklch(0.955 0.03 164), oklch(0.28 0.05 164));
+  --text: light-dark(oklch(0.23 0.02 165), oklch(0.95 0.008 150));
+  --text-muted: light-dark(oklch(0.5 0.02 165), oklch(0.76 0.015 160));
+  --accent: light-dark(oklch(0.5 0.125 164), oklch(0.8 0.15 164));
+  --accent-text: light-dark(oklch(0.46 0.12 164), oklch(0.82 0.14 164));
+  --on-accent: light-dark(oklch(0.998 0.002 150), oklch(0.23 0.03 164));
+  --border: light-dark(oklch(0.9 0.01 155), oklch(0.32 0.018 165));
+  --border-strong: light-dark(oklch(0.62 0.015 160), oklch(0.55 0.02 160));
+
+  /* ---- 语义状态色（仅用于真实状态：在线/降级/离线）---- */
+  --ok: light-dark(oklch(0.55 0.14 164), oklch(0.8 0.15 164));
+  --warn: light-dark(oklch(0.62 0.15 75), oklch(0.82 0.15 85));
+  --down: light-dark(oklch(0.55 0.19 25), oklch(0.74 0.17 25));
+
+  /* ---- 阴影：带底色色相，不用纯黑 ---- */
+  --shadow-s: light-dark(0 1px 2px oklch(0.4 0.03 165 / 0.1), 0 1px 2px oklch(0 0 0 / 0.4));
+  --shadow-m: light-dark(0 10px 30px -12px oklch(0.4 0.04 165 / 0.25), 0 12px 32px -12px oklch(0 0 0 / 0.6));
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+
+  /* ---- 助手面板尺寸 ---- */
+  --assistant-w: min(24rem, calc(100vw - 2rem));
+  --assistant-h: min(36rem, calc(100dvh - 7rem));
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}

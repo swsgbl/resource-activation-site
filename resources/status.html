@@ -1,134 +1,155 @@
 <!DOCTYPE html>
-<html data-i18n-loading="true" lang="zh">
-
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title data-i18n="status.pageTitle" data-i18n-default="系统状态 - 资源激活工具站">系统状态 - 资源激活工具站</title>
-    <link rel="stylesheet" href="./css/mixin-style.css">
-    <link rel="stylesheet" href="./css/styles.css">
-    <link rel="stylesheet" href="./css/components.css">
-    <link rel="stylesheet" href="./css/status.css">
-    <link rel="stylesheet" href="./css/i18n.css">
-    <link rel="stylesheet" href="./css/ui-feedback.css">
-    <link rel="stylesheet" href="./css/status-indicator.css">
-    <link rel="stylesheet" href="./css/deepseek-chat.css">
-    <!-- 核心脚本 -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468142418161903"
-        crossorigin="anonymous"></script>
-    <!-- 核心脚本 -->
-    <script type="module" src="./main.js"></script>
-    <script type="module" src="./src/js/status.js"></script>
-    <script type="module" src="./src/js/modules/i18n-manager.js"></script>
-    <script type="module" src="./src/js/components/language-switcher.js"></script>
-    <script type="module" src="./src/js/ad-manager.js"></script>
-    <script type="module" src="./src/js/deepseek-chat-init.js"></script>
-    <script type="module" src="./src/js/brand-styling.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="page.status.title">系统状态 - ndtool 资源站</title>
+  <meta name="description" content="ndtool.cn 的服务健康实时探测，以及本页在你浏览器里的真实加载耗时。" data-i18n-content="page.status.desc">
+  <meta name="author" content="ndtool">
+  <link rel="canonical" href="https://ndtool.cn/resources/status.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ndtool">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://ndtool.cn/resources/status.html">
+  <meta property="og:title" content="系统状态 - ndtool 资源站" data-i18n-content="page.status.title">
+  <meta property="og:description" content="ndtool.cn 的服务健康实时探测，以及本页在你浏览器里的真实加载耗时。" data-i18n-content="page.status.desc">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f8fbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1814" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/css/tokens.css">
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+    <link rel="stylesheet" href="./assets/css/pages.css">
+  <link rel="modulepreload" href="./assets/js/main.js">
+
+  <script>
+    // 应用已保存的主题，避免首屏闪烁
+    try {
+      var savedTheme = localStorage.getItem('ndtool.theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+  </script>
+  <script>
+    // 英语用户首屏防闪：翻译应用前暂时隐藏可翻译文本。有超时保护；JS 被禁用时 CSS 不会隐藏任何内容。
+    (function () {
+      var langs, saved, hit = null, lang, i;
+      try {
+        saved = localStorage.getItem('ndtool.lang');
+        langs = (navigator.languages || (navigator.language ? [navigator.language] : []))
+          .map(function (l) { return String(l).toLowerCase().split('-')[0]; });
+        for (i = 0; i < langs.length && !hit; i++) if (langs[i] === 'zh' || langs[i] === 'en') hit = langs[i];
+        lang = (saved === 'zh' || saved === 'en') ? saved : (langs.length ? (hit || 'en') : 'zh');
+      } catch (e) { lang = 'zh'; }
+      if (lang !== 'en') return;
+      var root = document.documentElement;
+      root.dataset.i18nPending = '';
+      setTimeout(function () { delete root.dataset.i18nPending; }, 1500);
+    })();
+  </script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468142418161903" crossorigin="anonymous"></script>
 </head>
-
-<body>
-    <header class="navbar">
-        <div class="container">
-            <a href="index.html" class="logo" data-i18n="nav.home" data-i18n-default="资源激活">资源激活</a>
-            <nav>
-                <a href="../index.html" class="nav-link" style="font-weight: 800; color: var(--primary-color);">← 返回
-                    Trae 主页</a>
-                <a href="toolbox.html" data-i18n="nav.tools" data-i18n-default="工具">工具</a>
-                <a href="resources.html" data-i18n="nav.resources" data-i18n-default="资源">资源</a>
-                <a href="security.html" data-i18n="nav.security" data-i18n-default="安全">安全</a>
-                <a href="status.html" class="active" data-i18n="nav.status" data-i18n-default="状态">状态</a>
-                <div class="language-switcher" role="navigation" aria-label="语言选择">
-                    <button data-lang="zh" aria-label="切换到中文" data-i18n="languages.zh"
-                        data-i18n-default="中文">中文</button>
-                    <button data-lang="en" aria-label="Switch to English" data-i18n="languages.en"
-                        data-i18n-default="English">English</button>
-                </div>
-            </nav>
+<body data-page="status">
+  <a class="skip-link" href="#content" data-i18n="a11y.skip">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 17.5l5 5L23.5 12" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>ndtool</span><span class="brand__sub" data-i18n="brand.sub">资源站</span>
+      </a>
+      <nav class="site-nav" aria-label="站点导航" data-i18n-aria-label="nav.label">
+        <ul>
+          <li><a href="./index.html" data-i18n="nav.home">首页</a></li>
+          <li><a href="./toolbox.html" data-i18n="nav.tools">工具箱</a></li>
+          <li><a href="./resources.html" data-i18n="nav.resources">资源</a></li>
+          <li><a href="./security.html" data-i18n="nav.security">安全</a></li>
+          <li><a href="./status.html" aria-current="page" data-i18n="nav.status">状态</a></li>
+          <li><a href="./feedback.html" data-i18n="nav.feedback">反馈</a></li>
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <div class="lang-switch" role="group" aria-label="语言" data-i18n-aria-label="lang.label">
+          <button type="button" data-lang="zh" aria-pressed="true" lang="zh-CN">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
         </div>
+        <button type="button" class="theme-btn" aria-label="主题：跟随系统"></button>
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <div class="container">
+    <header class="page-head">
+      <h1 data-i18n="status.heading">系统状态</h1>
+      <p class="lede" data-i18n="status.lede">只展示真实测量结果，没有任何模拟数据。</p>
     </header>
-
-    <main class="container">
-        <section class="search-section">
-            <div class="search-box">
-                <input type="text" data-i18n-placeholder="status.search.placeholder"
-                    data-i18n-default-placeholder="搜索状态..." placeholder="搜索状态...">
-                <button data-i18n="status.search.button" data-i18n-default="搜索">搜索</button>
-            </div>
-        </section>
-
-        <section class="category-grid">
-            <div class="category-card">
-                <h2>
-                    <span class="status-indicator"></span>
-                    <span data-i18n="status.server" data-i18n-default="服务器状态">服务器状态</span>
-                </h2>
-                <div class="status-info">
-                    <div class="status-item">
-                        <span class="status-label" data-i18n="status.uptime" data-i18n-default="运行时间">运行时间</span>
-                        <span class="status-value" id="uptime">--:--:--</span>
-                    </div>
-                    <div class="status-item">
-                        <span class="status-label" data-i18n="status.load" data-i18n-default="系统负载">系统负载</span>
-                        <span class="status-value" id="load">--%</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p data-i18n="footer.copyright" data-i18n-default="© 2024 资源激活工具站 | Trae.ai 合作伙伴">&copy; 2024 资源激活工具站 |
-                Trae.ai 合作伙伴</p>
-            <p style="margin-top: 10px; font-size: 0.85rem; color: #999;">
-                ⚠️ 此网站用于个人学习交流使用，如有侵权请联系 <a href="mailto:641600780@qq.com" style="color: #10b981; text-decoration: none;">641600780@qq.com</a> 删除
-            </p>
-        </div>
-    </footer>
-
-    <!-- 统一客服容器 -->
-    <div id="chat-container" class="deepseek-chat"></div>
-    <script type="module">
-        document.addEventListener('DOMContentLoaded', () => {
-            // 初始化客服系统
-            import('./src/js/modules/deepseek-chat.js').then(module => {
-                // 先检查是否有加密的API密钥
-                if (window.ENV && window.ENV.DEEPSEEK_API_KEY_ENCRYPTED) {
-                    // 如果有，先导入集成模块并获取解密后的API密钥
-                    import('./src/js/modules/deepseek-integration.js').then(integrationModule => {
-                        const integration = new integrationModule.DeepSeekIntegration();
-                        return integration.getApiKey();
-                    }).then(apiKey => {
-                        // 使用获取到的API密钥初始化客服系统
-                        module.default.init({
-                            container: '#chat-container',
-                            position: 'bottom-right',
-                            apiKey: apiKey
-                        });
-                    }).catch(error => {
-                        console.error('API密钥获取失败:', error);
-                        // 即使没有API密钥，也尝试初始化客服系统
-                        module.default.init({
-                            container: '#chat-container',
-                            position: 'bottom-right',
-                            apiKey: null
-                        });
-                    });
-                } else {
-                    // 如果没有加密的API密钥，直接初始化客服系统
-                    module.default.init({
-                        container: '#chat-container',
-                        position: 'bottom-right',
-                        apiKey: null
-                    });
-                }
-            }).catch(error => {
-                console.error('客服系统加载失败:', error);
-            });
-        });
-
-    </script>
+    <div class="status-bar">
+      <p class="muted"><span data-i18n="status.note">服务健康来自对以下地址的实时探测：</span><code data-health-url>/health</code></p>
+      <button type="button" class="btn btn--ghost btn--sm" data-health-refresh><span data-icon="refresh"></span><span data-i18n="status.refresh">重新检测</span></button>
+    </div>
+    <div class="tiles">
+      <div class="tile" data-health-panel data-url="/health">
+        <span class="tile__label" data-i18n="status.health">服务健康</span>
+        <span class="tile__value"><span class="dot" data-health-dot></span><span data-health-text>…</span></span>
+        <span class="tile__note" data-health-latency></span>
+        <span class="tile__note" data-health-last></span>
+      </div>
+      <div class="tile">
+        <span class="tile__label" data-i18n="status.load">页面加载</span>
+        <dl class="metrics">
+        <div><dt data-i18n="status.ttfb">首字节</dt><dd data-metric="ttfb"></dd></div>
+        <div><dt data-i18n="status.domReady">DOM 就绪</dt><dd data-metric="dom"></dd></div>
+        <div><dt data-i18n="status.onLoad">加载完成</dt><dd data-metric="load"></dd></div>
+        </dl>
+      </div>
+      <div class="tile">
+        <span class="tile__label" data-i18n="status.network">网络</span>
+        <span class="tile__value"><span class="dot dot--ok" data-network="dot"></span><span data-network="state"></span></span>
+        <span class="tile__note" data-network="type"></span>
+      </div>
+      <div class="tile">
+        <span class="tile__label" data-i18n="status.site">站点信息</span>
+        <dl class="metrics">
+          <div><dt data-i18n="status.version">版本</dt><dd data-site="version"></dd></div>
+          <div><dt data-i18n="status.locale">界面语言</dt><dd data-site="locale"></dd></div>
+          <div><dt data-i18n="status.theme">主题</dt><dd data-site="theme"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="muted note" data-i18n="status.note2">页面加载数据来自浏览器的 Navigation Timing，反映的是你刚才打开本页的真实耗时。</p>
+    <div class="ad">
+      <p class="ad__label" data-i18n="ad.label">广告</p>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4468142418161903" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <h2>ndtool</h2>
+        <p data-i18n="footer.about">整理 Windows 常用工具、系统镜像与开发资源的官方下载入口，不托管任何安装包。</p>
+      </div>
+      <div>
+        <h2 data-i18n="footer.navTitle">导航</h2>
+        <ul class="footer-links">
+          <li><a href="./index.html" data-i18n="nav.home">首页</a></li>
+          <li><a href="./toolbox.html" data-i18n="nav.tools">工具箱</a></li>
+          <li><a href="./resources.html" data-i18n="nav.resources">资源</a></li>
+          <li><a href="./security.html" data-i18n="nav.security">安全</a></li>
+          <li><a href="./status.html" data-i18n="nav.status">状态</a></li>
+          <li><a href="./feedback.html" data-i18n="nav.feedback">反馈</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="footer.contactTitle">联系我们</h2>
+        <p><a href="mailto:641600780@qq.com">641600780@qq.com</a></p>
+        <p><span data-i18n="footer.legalPrefix">如有侵权，请联系</span> <a href="mailto:641600780@qq.com">641600780@qq.com</a> <span data-i18n="footer.legalSuffix">删除。</span></p>
+      </div>
+    </div>
+    <div class="container copyright">© <span data-year>2026</span> ndtool</div>
+  </footer>
+  <script type="module" src="./assets/js/main.js"></script>
 </body>
-
 </html>

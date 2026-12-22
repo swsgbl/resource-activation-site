@@ -1,134 +1,151 @@
 <!DOCTYPE html>
-<html data-i18n-loading="true" lang="zh">
-
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: *; frame-src *;">
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
-    <title data-i18n="feedback.title" data-i18n-default="问题反馈与解决">问题反馈与解决</title>
-    <link rel="stylesheet" href="./css/styles.css">
-    <link rel="stylesheet" href="./css/components.css">
-    <link rel="stylesheet" href="./css/ui-feedback.css">
-    <link rel="stylesheet" href="./css/feedback.css">
-    <link rel="stylesheet" href="./src/css/deepseek-chat.css">
-    <link rel="stylesheet" href="./css/i18n.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468142418161903"
-        crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="page.feedback.title">问题反馈 - ndtool 资源站</title>
+  <meta name="description" content="链接失效或有建议？告诉我们。" data-i18n-content="page.feedback.desc">
+  <meta name="author" content="ndtool">
+  <link rel="canonical" href="https://ndtool.cn/resources/feedback.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ndtool">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://ndtool.cn/resources/feedback.html">
+  <meta property="og:title" content="问题反馈 - ndtool 资源站" data-i18n-content="page.feedback.title">
+  <meta property="og:description" content="链接失效或有建议？告诉我们。" data-i18n-content="page.feedback.desc">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f8fbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1814" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/css/tokens.css">
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+    <link rel="stylesheet" href="./assets/css/pages.css">
+  <link rel="modulepreload" href="./assets/js/main.js">
+
+  <script>
+    // 应用已保存的主题，避免首屏闪烁
+    try {
+      var savedTheme = localStorage.getItem('ndtool.theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+  </script>
+  <script>
+    // 英语用户首屏防闪：翻译应用前暂时隐藏可翻译文本。有超时保护；JS 被禁用时 CSS 不会隐藏任何内容。
+    (function () {
+      var langs, saved, hit = null, lang, i;
+      try {
+        saved = localStorage.getItem('ndtool.lang');
+        langs = (navigator.languages || (navigator.language ? [navigator.language] : []))
+          .map(function (l) { return String(l).toLowerCase().split('-')[0]; });
+        for (i = 0; i < langs.length && !hit; i++) if (langs[i] === 'zh' || langs[i] === 'en') hit = langs[i];
+        lang = (saved === 'zh' || saved === 'en') ? saved : (langs.length ? (hit || 'en') : 'zh');
+      } catch (e) { lang = 'zh'; }
+      if (lang !== 'en') return;
+      var root = document.documentElement;
+      root.dataset.i18nPending = '';
+      setTimeout(function () { delete root.dataset.i18nPending; }, 1500);
+    })();
+  </script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468142418161903" crossorigin="anonymous"></script>
 </head>
-
-<body>
-    <header class="navbar">
-        <div class="container">
-            <a href="index.html" class="logo" data-i18n="nav.home" data-i18n-default="资源激活">资源激活</a>
-            <nav>
-                <a href="../index.html" class="nav-link" style="font-weight: 800; color: var(--primary-color);">← 返回
-                    Trae 主页</a>
-                <a href="toolbox.html" data-i18n="nav.tools" data-i18n-default="工具">工具</a>
-                <a href="resources.html" data-i18n="nav.resources" data-i18n-default="资源">资源</a>
-                <a href="security.html" data-i18n="nav.security" data-i18n-default="安全">安全</a>
-                <a href="status.html" data-i18n="nav.status" data-i18n-default="状态">状态</a>
-                <div class="language-switcher" role="navigation" aria-label="语言选择">
-                    <button data-lang="zh" aria-label="切换到中文" data-i18n="languages.zh"
-                        data-i18n-default="中文">中文</button>
-                    <button data-lang="en" aria-label="Switch to English" data-i18n="languages.en"
-                        data-i18n-default="English">English</button>
-                </div>
-            </nav>
+<body data-page="feedback">
+  <a class="skip-link" href="#content" data-i18n="a11y.skip">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 17.5l5 5L23.5 12" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>ndtool</span><span class="brand__sub" data-i18n="brand.sub">资源站</span>
+      </a>
+      <nav class="site-nav" aria-label="站点导航" data-i18n-aria-label="nav.label">
+        <ul>
+          <li><a href="./index.html" data-i18n="nav.home">首页</a></li>
+          <li><a href="./toolbox.html" data-i18n="nav.tools">工具箱</a></li>
+          <li><a href="./resources.html" data-i18n="nav.resources">资源</a></li>
+          <li><a href="./security.html" data-i18n="nav.security">安全</a></li>
+          <li><a href="./status.html" data-i18n="nav.status">状态</a></li>
+          <li><a href="./feedback.html" aria-current="page" data-i18n="nav.feedback">反馈</a></li>
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <div class="lang-switch" role="group" aria-label="语言" data-i18n-aria-label="lang.label">
+          <button type="button" data-lang="zh" aria-pressed="true" lang="zh-CN">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
         </div>
+        <button type="button" class="theme-btn" aria-label="主题：跟随系统"></button>
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <div class="container">
+    <header class="page-head">
+      <h1 data-i18n="feedback.heading">问题反馈</h1>
+      <p class="lede" data-i18n="feedback.lede">发现链接失效，或者有好的建议？给我们留言。</p>
     </header>
-
-    <main class="container">
-        <section class="feedback-form">
-            <h1 data-i18n="feedback.title" data-i18n-default="问题反馈与解决">问题反馈与解决</h1>
-            <form id="feedbackForm">
-                <div class="form-group">
-                    <label data-i18n="feedback.form.name" data-i18n-default="您的称呼：">您的称呼：</label>
-                    <input type="text" id="name" required data-i18n-placeholder="feedback.form.namePlaceholder"
-                        placeholder="请输入您的称呼">
-                </div>
-                <div class="form-group">
-                    <label data-i18n="feedback.form.contact" data-i18n-default="联系方式（选填）：">联系方式（选填）：</label>
-                    <input type="text" id="contact" data-i18n-placeholder="feedback.form.contactPlaceholder"
-                        placeholder="邮箱/电话/微信">
-                </div>
-                <div class="form-group">
-                    <label data-i18n="feedback.form.question" data-i18n-default="问题描述：">问题描述：</label>
-                    <textarea id="question" required data-i18n-placeholder="feedback.form.questionPlaceholder"
-                        placeholder="请详细描述您遇到的问题..."></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" data-i18n="feedback.form.submit"
-                    data-i18n-default="提交问题">提交问题</button>
-            </form>
-        </section>
-
-        <section class="feedback-history">
-            <h2 data-i18n="feedback.history.title" data-i18n-default="历史问题">历史问题</h2>
-            <div id="historyList" class="history-list">
-                <p class="no-data" data-i18n="feedback.history.noData" data-i18n-default="暂无历史反馈">暂无历史反馈</p>
-            </div>
-        </section>
-
-        <!-- 广告容器 -->
-        <div class="ad-container">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4468142418161903"
-                data-ad-format="auto" data-full-width-responsive="true"></ins>
-            <script>
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
+    <div class="feedback">
+      <form id="feedback-form" action="mailto:641600780@qq.com" method="get" enctype="text/plain" data-email="641600780@qq.com">
+        <div class="notice" data-notice role="status" hidden></div>
+        <div class="field">
+          <label for="name" data-i18n="feedback.name">您的称呼</label>
+          <input id="name" name="name" type="text" autocomplete="nickname" maxlength="40" required placeholder="怎么称呼你？" data-i18n-placeholder="feedback.namePlaceholder" aria-describedby="name-error">
+          <p class="field__error" id="name-error" data-error-for="name" hidden></p>
         </div>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p data-i18n="footer.copyright" data-i18n-default="© 2024 资源激活工具站 | Trae.ai 合作伙伴">&copy; 2024 资源激活工具站 |
-                Trae.ai 合作伙伴</p>
-            <p style="margin-top: 10px; font-size: 0.85rem; color: #999;">
-                ⚠️ 此网站用于个人学习交流使用，如有侵权请联系 <a href="mailto:641600780@qq.com" style="color: #10b981; text-decoration: none;">641600780@qq.com</a> 删除
-            </p>
+        <div class="field">
+          <label for="contact" data-i18n="feedback.contact">联系方式（选填）</label>
+          <input id="contact" name="contact" type="text" autocomplete="off" maxlength="60" placeholder="邮箱、电话或微信" data-i18n-placeholder="feedback.contactPlaceholder" aria-describedby="contact-error">
+          <p class="field__error" id="contact-error" data-error-for="contact" hidden></p>
         </div>
-    </footer>
-
-    <script type="module">
-        document.addEventListener('DOMContentLoaded', () => {
-            // 添加CSS类控制初始显示
-            document.documentElement.classList.add('i18n-initializing');
-
-            if (window.i18nManager) {
-                i18nManager.addObserver(() => {
-                    // 使用延迟移除加载状态
-                    setTimeout(() => {
-                        document.documentElement.removeAttribute('data-i18n-loading');
-                        document.documentElement.classList.remove('i18n-initializing');
-                    }, 300);
-                });
-            } else {
-                // i18n管理器加载失败，移除加载状态显示默认内容
-                setTimeout(() => {
-                    document.documentElement.removeAttribute('data-i18n-loading');
-                    document.documentElement.classList.remove('i18n-initializing');
-                }, 1000);
-            }
-        });
-
-        // 添加加载超时保护
-        setTimeout(() => {
-            if (document.documentElement.hasAttribute('data-i18n-loading')) {
-                document.documentElement.removeAttribute('data-i18n-loading');
-                document.documentElement.classList.remove('i18n-initializing');
-            }
-        }, 3000);
-    </script>
-    <script type="module" src="./src/js/modules/i18n-manager.js"></script>
-    <script type="module" src="./src/js/components/language-switcher.js"></script>
-    <script type="module" src="./src/js/feedback.js"></script>
-    <script type="module" src="./src/js/modules/deepseek-chat.js"></script>
-    <script type="module" src="./src/js/ad-manager.js"></script>
-    <script type="module" src="./src/js/brand-styling.js"></script>
+        <div class="field">
+          <label for="question" data-i18n="feedback.question">问题描述</label>
+          <textarea id="question" name="question" rows="5" maxlength="2000" required placeholder="请写清使用的页面、操作步骤和看到的现象" data-i18n-placeholder="feedback.questionPlaceholder" aria-describedby="question-hint question-error"></textarea>
+          <p class="field__hint" id="question-hint" data-i18n="feedback.questionHint">写得越具体，我们越容易定位问题。</p>
+          <p class="field__error" id="question-error" data-error-for="question" hidden></p>
+        </div>
+        <div class="chips">
+          <button type="submit" class="btn btn--primary" data-i18n="feedback.submit">提交问题</button>
+          <button type="button" class="btn btn--ghost" data-copy data-i18n="feedback.copy">复制反馈内容</button>
+        </div>
+      </form>
+      <aside>
+        <h2 data-i18n="feedback.otherTitle">其他联系方式</h2>
+        <p data-i18n="feedback.mailHint">点击“提交问题”会打开你的邮件应用并自动填好内容，本站不保存任何数据。</p>
+        <p><a href="mailto:641600780@qq.com">641600780@qq.com</a></p>
+      </aside>
+    </div>
+    <div class="ad">
+      <p class="ad__label" data-i18n="ad.label">广告</p>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4468142418161903" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <h2>ndtool</h2>
+        <p data-i18n="footer.about">整理 Windows 常用工具、系统镜像与开发资源的官方下载入口，不托管任何安装包。</p>
+      </div>
+      <div>
+        <h2 data-i18n="footer.navTitle">导航</h2>
+        <ul class="footer-links">
+          <li><a href="./index.html" data-i18n="nav.home">首页</a></li>
+          <li><a href="./toolbox.html" data-i18n="nav.tools">工具箱</a></li>
+          <li><a href="./resources.html" data-i18n="nav.resources">资源</a></li>
+          <li><a href="./security.html" data-i18n="nav.security">安全</a></li>
+          <li><a href="./status.html" data-i18n="nav.status">状态</a></li>
+          <li><a href="./feedback.html" data-i18n="nav.feedback">反馈</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="footer.contactTitle">联系我们</h2>
+        <p><a href="mailto:641600780@qq.com">641600780@qq.com</a></p>
+        <p><span data-i18n="footer.legalPrefix">如有侵权，请联系</span> <a href="mailto:641600780@qq.com">641600780@qq.com</a> <span data-i18n="footer.legalSuffix">删除。</span></p>
+      </div>
+    </div>
+    <div class="container copyright">© <span data-year>2026</span> ndtool</div>
+  </footer>
+  <script type="module" src="./assets/js/main.js"></script>
 </body>
-
 </html>

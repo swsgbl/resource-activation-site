@@ -1,175 +1,152 @@
 <!DOCTYPE html>
-<html data-i18n-loading="true" lang="zh">
-
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title data-i18n="resources.pageTitle" data-i18n-default="资源中心 - 资源激活工具站">资源中心 - 资源激活工具站</title>
-    <link rel="stylesheet" href="./css/mixin-style.css">
-    <link rel="stylesheet" href="./css/styles.css">
-    <link rel="stylesheet" href="./css/components.css">
-    <link rel="stylesheet" href="./css/resources.css">
-    <link rel="stylesheet" href="./css/i18n.css">
-    <link rel="stylesheet" href="./css/deepseek-chat.css">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468142418161903"
-        crossorigin="anonymous"></script>
-    <!-- 核心脚本 -->
-    <script type="module" src="./src/js/deepseek-chat-init.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="page.resources.title">资源中心 - ndtool 资源站</title>
+  <meta name="description" content="系统镜像、显卡驱动、Windows 更新、开发工具、安全公告与漏洞数据库的官方入口。" data-i18n-content="page.resources.desc">
+  <meta name="author" content="ndtool">
+  <link rel="canonical" href="https://ndtool.cn/resources/resources.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ndtool">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://ndtool.cn/resources/resources.html">
+  <meta property="og:title" content="资源中心 - ndtool 资源站" data-i18n-content="page.resources.title">
+  <meta property="og:description" content="系统镜像、显卡驱动、Windows 更新、开发工具、安全公告与漏洞数据库的官方入口。" data-i18n-content="page.resources.desc">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#f8fbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1814" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/css/tokens.css">
+    <link rel="stylesheet" href="./assets/css/base.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+    <link rel="stylesheet" href="./assets/css/pages.css">
+  <link rel="modulepreload" href="./assets/js/main.js">
+
+  <script>
+    // 应用已保存的主题，避免首屏闪烁
+    try {
+      var savedTheme = localStorage.getItem('ndtool.theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) {}
+  </script>
+  <script>
+    // 英语用户首屏防闪：翻译应用前暂时隐藏可翻译文本。有超时保护；JS 被禁用时 CSS 不会隐藏任何内容。
+    (function () {
+      var langs, saved, hit = null, lang, i;
+      try {
+        saved = localStorage.getItem('ndtool.lang');
+        langs = (navigator.languages || (navigator.language ? [navigator.language] : []))
+          .map(function (l) { return String(l).toLowerCase().split('-')[0]; });
+        for (i = 0; i < langs.length && !hit; i++) if (langs[i] === 'zh' || langs[i] === 'en') hit = langs[i];
+        lang = (saved === 'zh' || saved === 'en') ? saved : (langs.length ? (hit || 'en') : 'zh');
+      } catch (e) { lang = 'zh'; }
+      if (lang !== 'en') return;
+      var root = document.documentElement;
+      root.dataset.i18nPending = '';
+      setTimeout(function () { delete root.dataset.i18nPending; }, 1500);
+    })();
+  </script>
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4468142418161903" crossorigin="anonymous"></script>
 </head>
-
-<body>
-    <header class="navbar">
-        <div class="container">
-            <a href="index.html" class="logo" data-i18n="nav.home" data-i18n-default="资源激活">资源激活</a>
-            <nav>
-                <a href="../index.html" class="nav-link" style="font-weight: 800; color: var(--primary-color);">← 返回
-                    Trae 主页</a>
-                <a href="toolbox.html" data-i18n="nav.tools" data-i18n-default="工具">工具</a>
-                <a href="resources.html" class="active" data-i18n="nav.resources" data-i18n-default="资源">资源</a>
-                <a href="security.html" data-i18n="nav.security" data-i18n-default="安全">安全</a>
-                <a href="status.html" data-i18n="nav.status" data-i18n-default="状态">状态</a>
-                <div class="language-switcher" role="navigation" aria-label="语言选择">
-                    <button data-lang="zh" aria-label="切换到中文" data-i18n="languages.zh"
-                        data-i18n-default="中文">中文</button>
-                    <button data-lang="en" aria-label="Switch to English" data-i18n="languages.en"
-                        data-i18n-default="English">English</button>
-                </div>
-            </nav>
+<body data-page="resources">
+  <a class="skip-link" href="#content" data-i18n="a11y.skip">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 17.5l5 5L23.5 12" fill="none" stroke="var(--on-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>ndtool</span><span class="brand__sub" data-i18n="brand.sub">资源站</span>
+      </a>
+      <nav class="site-nav" aria-label="站点导航" data-i18n-aria-label="nav.label">
+        <ul>
+          <li><a href="./index.html" data-i18n="nav.home">首页</a></li>
+          <li><a href="./toolbox.html" data-i18n="nav.tools">工具箱</a></li>
+          <li><a href="./resources.html" aria-current="page" data-i18n="nav.resources">资源</a></li>
+          <li><a href="./security.html" data-i18n="nav.security">安全</a></li>
+          <li><a href="./status.html" data-i18n="nav.status">状态</a></li>
+          <li><a href="./feedback.html" data-i18n="nav.feedback">反馈</a></li>
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <div class="lang-switch" role="group" aria-label="语言" data-i18n-aria-label="lang.label">
+          <button type="button" data-lang="zh" aria-pressed="true" lang="zh-CN">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
         </div>
+        <button type="button" class="theme-btn" aria-label="主题：跟随系统"></button>
+      </div>
+    </div>
+  </header>
+  <main id="content">
+    <div class="container">
+    <header class="page-head">
+      <h1 data-i18n="resources.heading">资源中心</h1>
+      <p class="lede" data-i18n="resources.lede">系统镜像、驱动与开发资源的官方入口。全部链接指向厂商或官方站点。</p>
     </header>
-
-    <div class="background-gradient"></div>
-    <main class="container">
-        <section class="search-section">
-            <div class="search-box">
-                <input type="text" data-i18n-placeholder="resources.search.placeholder"
-                    data-i18n-default-placeholder="搜索资源..." placeholder="搜索资源...">
-                <button data-i18n="resources.search.button" data-i18n-default="搜索">搜索</button>
-            </div>
-        </section>
-        <section class="resource-section">
-            <h1 class="page-title" data-i18n="resources.title" data-i18n-default="资源中心">资源中心</h1>
-            <div class="resource-grid">
-                <div class="resource-card animate__animated animate__fadeInUp">
-                    <div class="card-icon">
-                        <img src="./src/assets/images/windows.svg" alt="系统资源" data-i18n-alt="resources.system.alt"
-                            data-i18n-default="系统资源图标">
-                    </div>
-                    <h3 data-i18n="resources.system.title" data-i18n-default="系统资源">系统资源</h3>
-                    <ul>
-                        <li><a href="#" class="resource-link" data-i18n="resources.system.iso"
-                                data-i18n-default="系统镜像">系统镜像</a></li>
-                        <li><a href="#" class="resource-link" data-i18n="resources.system.drivers"
-                                data-i18n-default="驱动程序">驱动程序</a></li>
-                        <li><a href="#" class="resource-link" data-i18n="resources.system.patches"
-                                data-i18n-default="系统补丁">系统补丁</a></li>
-                    </ul>
-                </div>
-                <div class="resource-card animate__animated animate__fadeInUp animate__delay-1s">
-                    <div class="card-icon">
-                        <img src="./src/assets/images/python.svg" alt="开发资源" data-i18n-alt="resources.dev.alt"
-                            data-i18n-default="开发资源图标">
-                    </div>
-                    <h3 data-i18n="resources.dev.title" data-i18n-default="开发资源">开发资源</h3>
-                    <ul>
-                        <li><a href="#" class="resource-link" data-i18n="resources.dev.sdk"
-                                data-i18n-default="SDK下载">SDK下载</a></li>
-                        <li><a href="#" class="resource-link" data-i18n="resources.dev.api"
-                                data-i18n-default="API文档">API文档</a></li>
-                        <li><a href="#" class="resource-link" data-i18n="resources.dev.examples"
-                                data-i18n-default="代码示例">代码示例</a></li>
-                    </ul>
-                </div>
-                <div class="resource-card animate__animated animate__fadeInUp animate__delay-2s">
-                    <div class="card-icon">
-                        <img src="./src/assets/images/security.svg" alt="安全资源" data-i18n-alt="resources.security.alt"
-                            data-i18n-default="安全资源图标">
-                    </div>
-                    <h3 data-i18n="resources.security.title" data-i18n-default="安全资源">安全资源</h3>
-                    <ul>
-                        <li><a href="#" class="resource-link" data-i18n="resources.security.patches"
-                                data-i18n-default="安全补丁">安全补丁</a></li>
-                        <li><a href="#" class="resource-link" data-i18n="resources.security.guides"
-                                data-i18n-default="安全指南">安全指南</a></li>
-                        <li><a href="#" class="resource-link" data-i18n="resources.security.vulndb"
-                                data-i18n-default="漏洞数据库">漏洞数据库</a></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 广告容器 -->
-        <div class="ad-container">
-            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4468142418161903"
-                data-ad-format="auto" data-full-width-responsive="true"></ins>
-            <script>
-                (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
-        </div>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p data-i18n="footer.copyright" data-i18n-default="© 2024 资源激活工具站 | Trae.ai 合作伙伴">&copy; 2024 资源激活工具站 |
-                Trae.ai 合作伙伴</p>
-            <p style="margin-top: 10px; font-size: 0.85rem; color: #999;">
-                ⚠️ 此网站用于个人学习交流使用，如有侵权请联系 <a href="mailto:641600780@qq.com" style="color: #10b981; text-decoration: none;">641600780@qq.com</a> 删除
-            </p>
-        </div>
-    </footer>
-
-    <script type="module">
-        document.addEventListener('DOMContentLoaded', () => {
-            // 添加CSS类控制初始显示
-            document.documentElement.classList.add('i18n-initializing');
-
-            if (window.i18nManager) {
-                i18nManager.addObserver(() => {
-                    // 使用延迟移除加载状态
-                    setTimeout(() => {
-                        document.documentElement.removeAttribute('data-i18n-loading');
-                        document.documentElement.classList.remove('i18n-initializing');
-                    }, 300);
-                });
-            } else {
-                // i18n管理器加载失败，移除加载状态显示默认内容
-                setTimeout(() => {
-                    document.documentElement.removeAttribute('data-i18n-loading');
-                    document.documentElement.classList.remove('i18n-initializing');
-                }, 1000);
-            }
-        });
-
-        // 添加加载超时保护
-        setTimeout(() => {
-            if (document.documentElement.hasAttribute('data-i18n-loading')) {
-                document.documentElement.removeAttribute('data-i18n-loading');
-                document.documentElement.classList.remove('i18n-initializing');
-            }
-        }, 3000);
-    </script>
-    <script type="module" src="./src/js/modules/i18n-manager.js"></script>
-    <script type="module" src="./src/js/components/language-switcher.js"></script>
-    <script type="module" src="./src/js/resources.js"></script>
-    <script type="module" src="./src/js/modules/deepseek-chat.js"></script>
-    <script type="module" src="./src/js/ad-manager.js"></script>
-    <script type="module" src="./src/js/brand-styling.js"></script>
-
-    <!-- 智能客服容器 -->
-    <div id="chat-container" class="deepseek-chat"></div>
-    <script type="module">
-        document.addEventListener('DOMContentLoaded', () => {
-            import('./src/js/modules/deepseek-chat.js').then(module => {
-                module.default.init({
-                    container: '#chat-container',
-                    position: 'bottom-right'
-                });
-            }).catch(error => {
-                console.error('客服系统加载失败:', error);
-            });
-        });
-    </script>
+    <section class="group" id="system" aria-labelledby="g-system">
+      <h2 id="g-system" data-i18n="resources.group.system">系统资源</h2>
+      <ul>
+        <li><a class="res" href="https://www.microsoft.com/zh-cn/software-download/windows11" target="_blank" rel="noopener noreferrer"><span data-icon="download"></span><div><strong data-i18n="resources.win11.name">Windows 11</strong><span data-i18n="resources.win11.desc">从微软官网下载安装助手或 ISO 镜像。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://www.microsoft.com/zh-cn/software-download/windows10" target="_blank" rel="noopener noreferrer"><span data-icon="download"></span><div><strong data-i18n="resources.win10.name">Windows 10</strong><span data-i18n="resources.win10.desc">从微软官网下载媒体创建工具与 ISO 镜像。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://www.nvidia.cn/drivers/lookup/" target="_blank" rel="noopener noreferrer"><span data-icon="cpu"></span><div><strong data-i18n="resources.nvidia.name">NVIDIA 驱动</strong><span data-i18n="resources.nvidia.desc">GeForce 与 RTX 显卡的官方驱动下载。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://www.amd.com/zh-cn/support/download/drivers.html" target="_blank" rel="noopener noreferrer"><span data-icon="cpu"></span><div><strong data-i18n="resources.amd.name">AMD 驱动</strong><span data-i18n="resources.amd.desc">AMD 处理器与 Radeon 显卡的官方驱动。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://www.intel.cn/content/www/cn/zh/download-center/home.html" target="_blank" rel="noopener noreferrer"><span data-icon="cpu"></span><div><strong data-i18n="resources.intel.name">Intel 驱动与软件</strong><span data-i18n="resources.intel.desc">Intel 硬件的官方驱动与软件下载中心。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://www.catalog.update.microsoft.com/" target="_blank" rel="noopener noreferrer"><span data-icon="circle-check"></span><div><strong data-i18n="resources.updateCatalog.name">Microsoft Update Catalog</strong><span data-i18n="resources.updateCatalog.desc">搜索并下载 Windows 独立更新补丁。</span></div><span data-icon="external-link"></span></a></li>
+      </ul>
+    </section>
+    <section class="group" id="dev" aria-labelledby="g-dev">
+      <h2 id="g-dev" data-i18n="resources.group.dev">开发资源</h2>
+      <ul>
+        <li><a class="res" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer"><span data-icon="code"></span><div><strong data-i18n="resources.vscode.name">Visual Studio Code</strong><span data-i18n="resources.vscode.desc">微软出品的免费代码编辑器。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://nodejs.org/zh-cn/download" target="_blank" rel="noopener noreferrer"><span data-icon="terminal-2"></span><div><strong data-i18n="resources.nodejs.name">Node.js</strong><span data-i18n="resources.nodejs.desc">JavaScript 运行时，提供 LTS 与最新版。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer"><span data-icon="terminal-2"></span><div><strong data-i18n="resources.python.name">Python</strong><span data-i18n="resources.python.desc">python.org 的 Windows 官方安装包。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer"><span data-icon="brand-github"></span><div><strong data-i18n="resources.git.name">Git</strong><span data-i18n="resources.git.desc">Git for Windows 官方安装包。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://developer.microsoft.com/windows/downloads/windows-sdk/" target="_blank" rel="noopener noreferrer"><span data-icon="package"></span><div><strong data-i18n="resources.winsdk.name">Windows SDK</strong><span data-i18n="resources.winsdk.desc">开发 Windows 应用所需的头文件、库与工具。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://developer.mozilla.org/zh-CN/docs/Web" target="_blank" rel="noopener noreferrer"><span data-icon="book"></span><div><strong data-i18n="resources.mdn.name">MDN Web Docs</strong><span data-i18n="resources.mdn.desc">HTML、CSS 与 JavaScript API 的权威参考。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://github.com/trending" target="_blank" rel="noopener noreferrer"><span data-icon="brand-github"></span><div><strong data-i18n="resources.github.name">GitHub Trending</strong><span data-i18n="resources.github.desc">看看开发者们今天在做什么。</span></div><span data-icon="external-link"></span></a></li>
+      </ul>
+    </section>
+    <section class="group" id="security" aria-labelledby="g-security">
+      <h2 id="g-security" data-i18n="resources.group.security">安全资源</h2>
+      <ul>
+        <li><a class="res" href="https://msrc.microsoft.com/update-guide/" target="_blank" rel="noopener noreferrer"><span data-icon="shield-lock"></span><div><strong data-i18n="resources.msrc.name">Microsoft 安全更新指南</strong><span data-i18n="resources.msrc.desc">微软安全响应中心的安全公告与 CVE 信息。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer"><span data-icon="bug"></span><div><strong data-i18n="resources.nvd.name">NVD</strong><span data-i18n="resources.nvd.desc">美国国家漏洞数据库。</span></div><span data-icon="external-link"></span></a></li>
+        <li><a class="res" href="https://www.cnnvd.org.cn/" target="_blank" rel="noopener noreferrer"><span data-icon="bug"></span><div><strong data-i18n="resources.cnnvd.name">CNNVD</strong><span data-i18n="resources.cnnvd.desc">国家信息安全漏洞库。</span></div><span data-icon="external-link"></span></a></li>
+      </ul>
+    </section>
+    <div class="ad">
+      <p class="ad__label" data-i18n="ad.label">广告</p>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4468142418161903" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <h2>ndtool</h2>
+        <p data-i18n="footer.about">整理 Windows 常用工具、系统镜像与开发资源的官方下载入口，不托管任何安装包。</p>
+      </div>
+      <div>
+        <h2 data-i18n="footer.navTitle">导航</h2>
+        <ul class="footer-links">
+          <li><a href="./index.html" data-i18n="nav.home">首页</a></li>
+          <li><a href="./toolbox.html" data-i18n="nav.tools">工具箱</a></li>
+          <li><a href="./resources.html" data-i18n="nav.resources">资源</a></li>
+          <li><a href="./security.html" data-i18n="nav.security">安全</a></li>
+          <li><a href="./status.html" data-i18n="nav.status">状态</a></li>
+          <li><a href="./feedback.html" data-i18n="nav.feedback">反馈</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-i18n="footer.contactTitle">联系我们</h2>
+        <p><a href="mailto:641600780@qq.com">641600780@qq.com</a></p>
+        <p><span data-i18n="footer.legalPrefix">如有侵权，请联系</span> <a href="mailto:641600780@qq.com">641600780@qq.com</a> <span data-i18n="footer.legalSuffix">删除。</span></p>
+      </div>
+    </div>
+    <div class="container copyright">© <span data-year>2026</span> ndtool</div>
+  </footer>
+  <script type="module" src="./assets/js/main.js"></script>
 </body>
-
 </html>
